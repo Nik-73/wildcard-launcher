@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wildcard Launcher — Nikunj's Application Command Centre</title>
+    <meta name="description"
+        content="300 wildcard fellowships, jobs, and absurd asymmetric career bets. Track, send, and conquer." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <div>
+                    <div class="logo-title">Wildcard Launcher</div>
+                    <div class="logo-sub">Nikunj Agrawal · Application Command Centre</div>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill" id="stat-total">300 Opportunities</div>
+                <div class="stat-pill applied-pill" id="stat-applied">0 Applied</div>
+                <div class="stat-pill remaining-pill" id="stat-remaining">300 Remaining</div>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+        </div>
+    </header>
+
+    <!-- Controls -->
+    <div class="controls-strip">
+        <div class="controls-inner">
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" class="search-input"
+                    placeholder="Search org, role, or keyword..." />
+            </div>
+            <div class="filter-tags" id="filter-tags">
+                <button class="tag-btn active" data-tag="all">All</button>
+                <button class="tag-btn" data-tag="AI &amp; Tech">AI &amp; Tech</button>
+                <button class="tag-btn" data-tag="Law &amp; Legal Tech">Law &amp; Legal Tech</button>
+                <button class="tag-btn" data-tag="Policy &amp; Intelligence">Policy &amp; Intelligence</button>
+                <button class="tag-btn" data-tag="Fellowships &amp; Academia">Fellowships &amp; Academia</button>
+                <button class="tag-btn" data-tag="Venture &amp; Finance">Venture &amp; Finance</button>
+                <button class="tag-btn" data-tag="Remote &amp; Creative">Remote &amp; Creative</button>
+                <button class="tag-btn" data-tag="Wildcard &amp; Absurd">Wildcard &amp; Absurd</button>
+                <button class="tag-btn" data-tag="Other">Other</button>
+                <button class="tag-btn applied-filter" data-tag="__applied__">✅ Applied</button>
+                <button class="tag-btn pending-filter" data-tag="__pending__">⏳ Pending</button>
+            </div>
+            <div class="controls-actions">
+                <button class="action-btn" id="shuffle-btn">🎲 Shuffle</button>
+                <button class="action-btn danger" id="reset-btn">↩ Reset Applied</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid -->
+    <main class="main">
+        <div class="results-info" id="results-info">Showing 300 opportunities</div>
+        <div class="grid" id="jobs-grid"></div>
+        <div class="no-results hidden" id="no-results">
+            <div class="no-results-icon">🌌</div>
+            <div>No opportunities match your search.</div>
+            <div class="no-results-sub">Try a different keyword or clear the filter.</div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal" id="modal">
+            <button class="modal-close" id="modal-close">✕</button>
+            <div class="modal-org" id="modal-org"></div>
+            <div class="modal-role" id="modal-role"></div>
+            <div class="modal-meta">
+                <span class="modal-tag" id="modal-tag"></span>
+                <span class="modal-cat" id="modal-cat"></span>
+            </div>
+            <div class="modal-section">
+                <div class="modal-label">About the Role</div>
+                <div class="modal-desc" id="modal-desc"></div>
+            </div>
+            <div class="modal-section">
+                <div class="modal-label">Ideal Profile</div>
+                <div class="modal-profile" id="modal-profile"></div>
+            </div>
+            <div class="modal-section">
+                <div class="modal-label">📧 Pre-Written Email</div>
+                <div class="email-preview-box">
+                    <div class="email-field">
+                        <span class="email-label">Subject:</span>
+                        <span id="modal-email-subject" class="email-value"></span>
+                    </div>
+                    <div class="email-divider"></div>
+                    <pre id="modal-email-body" class="email-body"></pre>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <a id="modal-apply-link" href="#" target="_blank" class="btn btn-primary">🌐 Visit Careers Page</a>
+                <a id="modal-mailto-btn" href="#" class="btn btn-email">📨 Open in Email App</a>
+                <button id="modal-copy-btn" class="btn btn-copy">📋 Copy Email</button>
+                <button id="modal-mark-btn" class="btn btn-mark">☑ Mark as Applied</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="jobs_data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
